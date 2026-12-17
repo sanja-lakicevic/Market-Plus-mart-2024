@@ -1,0 +1,45 @@
+resources:
+  jobs:
+    market_plus_projekat:
+      name: market_plus_projekat
+      tasks:
+        - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/sanja.d.lakicevic@gmail.com/01_raw_
+            source: WORKSPACE
+        - task_key: 02_refined_kupci
+          depends_on:
+            - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/sanja.d.lakicevic@gmail.com/02_refined_kupci
+            source: WORKSPACE
+        - task_key: 02_refined_prodaja
+          depends_on:
+            - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/sanja.d.lakicevic@gmail.com/02_refined_prodaja
+            source: WORKSPACE
+        - task_key: 02_refined_proizvodi
+          depends_on:
+            - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/sanja.d.lakicevic@gmail.com/02_refined_proizvodi
+            source: WORKSPACE
+        - task_key: model
+          depends_on:
+            - task_key: 02_refined_proizvodi
+            - task_key: 02_refined_kupci
+            - task_key: 02_refined_prodaja
+          notebook_task:
+            notebook_path: /Workspace/Users/sanja.d.lakicevic@gmail.com/03.model
+            source: WORKSPACE
+        - task_key: 05_odrzavanje
+          depends_on:
+            - task_key: model
+          notebook_task:
+            notebook_path: /Workspace/Users/sanja.d.lakicevic@gmail.com/05_odrzavanje
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/sanja.d.lakicevic@gmail.com
